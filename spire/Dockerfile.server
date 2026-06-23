@@ -1,0 +1,15 @@
+# SPIRE Server — Alpine wrapper
+# The official SPIRE image is distroless (no shell).
+# We copy just the static Go binary into Alpine to get a shell for init scripts.
+FROM alpine:3.19
+RUN apk add --no-cache ca-certificates
+
+COPY --from=ghcr.io/spiffe/spire-server:1.10.0 /opt/spire/bin/spire-server /opt/spire/bin/spire-server
+
+# Pre-create dirs so the SQLite datastore and socket can initialise
+RUN mkdir -p /opt/spire/conf/server \
+             /opt/spire/data/server \
+             /tmp/spire-server/private
+
+ENTRYPOINT ["/opt/spire/bin/spire-server"]
+CMD ["run", "-config", "/opt/spire/conf/server/server.conf"]

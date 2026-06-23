@@ -1,0 +1,13 @@
+# Ensure shell scripts and configs keep LF line endings (they run in Linux containers)
+*.sh    text eol=lf
+*.conf  text eol=lf
+*.yml   text eol=lf
+
+# Python and Dockerfiles
+*.py         text eol=lf
+Dockerfile*  text eol=lf
+
+# Windows-safe text files
+*.md   text
+*.txt  text
+.gitignore text

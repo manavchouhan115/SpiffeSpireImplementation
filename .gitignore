@@ -1,0 +1,19 @@
+# Generated TLS certificates — regenerate with certs/generate.sh
+# Private keys must never be committed to source control.
+certs/ca.key
+certs/ca.srl
+certs/*.key
+certs/*.crt
+certs/*.csr
+
+# Keep the generation script
+!certs/generate.sh
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Docker
+.docker/

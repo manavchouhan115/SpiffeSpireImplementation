@@ -1,0 +1,14 @@
+# SPIRE Agent — Alpine wrapper
+# Same reasoning as Dockerfile.server: distroless → Alpine for shell access.
+FROM alpine:3.19
+RUN apk add --no-cache ca-certificates
+
+COPY --from=ghcr.io/spiffe/spire-agent:1.10.0 /opt/spire/bin/spire-agent /opt/spire/bin/spire-agent
+
+# Pre-create dirs for node SVID cache and Workload API socket
+RUN mkdir -p /opt/spire/conf/agent \
+             /opt/spire/data/agent \
+             /tmp/spire-agent/public
+
+# agent-start.sh handles join token on first boot vs cached SVID on restart
+ENTRYPOINT ["/bin/sh", "/opt/spire/agent-start.sh"]
